@@ -1,0 +1,298 @@
+// Test data for: Verify add employee functionality in orange hrm application (TC_002)
+// This file contains valid, edge, and negative test data for employee creation
+[
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Valid employee creation",
+    "employee": {
+      "firstName": "John",
+      "middleName": "A.",
+      "lastName": "Doe",
+      "employeeId": "E12345",
+      "location": "New York",
+      "username": "john.doe",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "john.doe@example.com",
+      "phone": "+11234567890",
+      "department": "Engineering",
+      "jobTitle": "QA Engineer",
+      "startDate": "2024-06-01"
+    },
+    "expectedResult": "Employee should be created with the provided details"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with minimum field lengths",
+    "employee": {
+      "firstName": "A",
+      "middleName": "B",
+      "lastName": "C",
+      "employeeId": "E1",
+      "location": "L",
+      "username": "a",
+      "password": "Pa@1",
+      "confirmPassword": "Pa@1",
+      "status": "Enabled",
+      "email": "a@b.co",
+      "phone": "1",
+      "department": "D",
+      "jobTitle": "J",
+      "startDate": "2024-01-01"
+    },
+    "expectedResult": "Employee should be created with the provided details"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with maximum field lengths",
+    "employee": {
+      "firstName": "AveryveryveryveryveryveryveryveryveryveryLongFirstName",
+      "middleName": "BveryveryveryveryveryveryveryveryveryveryLongMiddleName",
+      "lastName": "CveryveryveryveryveryveryveryveryveryveryLongLastName",
+      "employeeId": "E99999999999999999999",
+      "location": "A location name that is extremely and unreasonably long for testing",
+      "username": "averylongusernamethatisatthemaxlimit",
+      "password": "PasswordWithMaxLength@1234567890",
+      "confirmPassword": "PasswordWithMaxLength@1234567890",
+      "status": "Enabled",
+      "email": "averylongemailaddressfortestingpurposes@example.com",
+      "phone": "+199999999999999",
+      "department": "DepartmentWithMaxLengthName",
+      "jobTitle": "JobTitleWithMaxLengthName",
+      "startDate": "2024-12-31"
+    },
+    "expectedResult": "Employee should be created with the provided details"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with missing mandatory fields",
+    "employee": {
+      "firstName": "",
+      "middleName": "",
+      "lastName": "",
+      "employeeId": "",
+      "location": "",
+      "username": "",
+      "password": "",
+      "confirmPassword": "",
+      "status": "Enabled",
+      "email": "",
+      "phone": "",
+      "department": "",
+      "jobTitle": "",
+      "startDate": ""
+    },
+    "expectedResult": "Employee should not be created; error messages should be shown for mandatory fields"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with mismatched passwords",
+    "employee": {
+      "firstName": "Jane",
+      "middleName": "B.",
+      "lastName": "Smith",
+      "employeeId": "E54321",
+      "location": "London",
+      "username": "jane.smith",
+      "password": "Password@123",
+      "confirmPassword": "Password@124",
+      "status": "Enabled",
+      "email": "jane.smith@example.com",
+      "phone": "+441234567890",
+      "department": "HR",
+      "jobTitle": "HR Manager",
+      "startDate": "2024-07-01"
+    },
+    "expectedResult": "Employee should not be created; password mismatch error should be shown"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with invalid email format",
+    "employee": {
+      "firstName": "Tom",
+      "middleName": "C.",
+      "lastName": "Lee",
+      "employeeId": "E67890",
+      "location": "Sydney",
+      "username": "tom.lee",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "invalid-email-format",
+      "phone": "+61234567890",
+      "department": "Finance",
+      "jobTitle": "Accountant",
+      "startDate": "2024-08-01"
+    },
+    "expectedResult": "Employee should not be created; invalid email error should be shown"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with existing username",
+    "employee": {
+      "firstName": "Alice",
+      "middleName": "D.",
+      "lastName": "Brown",
+      "employeeId": "E13579",
+      "location": "Berlin",
+      "username": "john.doe", // Existing username
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "alice.brown@example.com",
+      "phone": "+491234567890",
+      "department": "IT",
+      "jobTitle": "Developer",
+      "startDate": "2024-09-01"
+    },
+    "expectedResult": "Employee should not be created; duplicate username error should be shown"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with special characters in names",
+    "employee": {
+      "firstName": "Ann@#",
+      "middleName": "*(&^%",
+      "lastName": "O'Neil$",
+      "employeeId": "E24680",
+      "location": "Paris",
+      "username": "ann.oneil",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "ann.oneil@example.com",
+      "phone": "+33123456789",
+      "department": "Marketing",
+      "jobTitle": "Lead",
+      "startDate": "2024-10-01"
+    },
+    "expectedResult": "Employee should be created with the provided details if special characters are allowed"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with disabled status",
+    "employee": {
+      "firstName": "Bob",
+      "middleName": "E.",
+      "lastName": "King",
+      "employeeId": "E11223",
+      "location": "Toronto",
+      "username": "bob.king",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Disabled",
+      "email": "bob.king@example.com",
+      "phone": "+14161234567",
+      "department": "Support",
+      "jobTitle": "Support Analyst",
+      "startDate": "2024-11-01"
+    },
+    "expectedResult": "Employee should be created with status Disabled"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with future start date",
+    "employee": {
+      "firstName": "Carol",
+      "middleName": "F.",
+      "lastName": "White",
+      "employeeId": "E33445",
+      "location": "Dubai",
+      "username": "carol.white",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "carol.white@example.com",
+      "phone": "+97112345678",
+      "department": "Sales",
+      "jobTitle": "Sales Executive",
+      "startDate": "2025-01-01"
+    },
+    "expectedResult": "Employee should be created with the provided future start date"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with past start date",
+    "employee": {
+      "firstName": "David",
+      "middleName": "G.",
+      "lastName": "Green",
+      "employeeId": "E55667",
+      "location": "Mumbai",
+      "username": "david.green",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "david.green@example.com",
+      "phone": "+911234567890",
+      "department": "Operations",
+      "jobTitle": "Operations Manager",
+      "startDate": "2020-01-01"
+    },
+    "expectedResult": "Employee should be created with the provided past start date"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with numeric names",
+    "employee": {
+      "firstName": "1234",
+      "middleName": "5678",
+      "lastName": "91011",
+      "employeeId": "E77889",
+      "location": "Singapore",
+      "username": "numeric.name",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "numeric.name@example.com",
+      "phone": "+6512345678",
+      "department": "Logistics",
+      "jobTitle": "Driver",
+      "startDate": "2024-05-01"
+    },
+    "expectedResult": "Employee should be created with numeric names if allowed"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with empty optional fields",
+    "employee": {
+      "firstName": "Eve",
+      "middleName": "",
+      "lastName": "Black",
+      "employeeId": "E99001",
+      "location": "Cape Town",
+      "username": "eve.black",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "eve.black@example.com",
+      "phone": "",
+      "department": "",
+      "jobTitle": "",
+      "startDate": "2024-06-15"
+    },
+    "expectedResult": "Employee should be created with empty optional fields"
+  },
+  {
+    "testCaseId": "TC_002",
+    "scenario": "Employee creation with special characters in username",
+    "employee": {
+      "firstName": "Frank",
+      "middleName": "H.",
+      "lastName": "Stone",
+      "employeeId": "E22334",
+      "location": "Madrid",
+      "username": "frank.stone!@#",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "status": "Enabled",
+      "email": "frank.stone@example.com",
+      "phone": "+34123456789",
+      "department": "Procurement",
+      "jobTitle": "Procurement Lead",
+      "startDate": "2024-12-01"
+    },
+    "expectedResult": "Employee should not be created; invalid username error should be shown if special characters are not allowed"
+  }
+]
