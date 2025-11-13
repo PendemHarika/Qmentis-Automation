@@ -1,0 +1,22 @@
+{
+  "adminUsername": "Admin",
+  "adminPassword": "admin123",
+  "firstName": "John",
+  "lastName": "Doe",
+  "employeeId": "EMP12345",
+  "otherDetails": {
+    "middleName": "A",
+    "email": "john.doe@example.com",
+    "phone": "1234567890",
+    "department": "Engineering",
+    "jobTitle": "QA Engineer",
+    "location": "New York",
+    "status": "Full-Time",
+    "startDate": "2024-06-01",
+    "gender": "Male",
+    "maritalStatus": "Single",
+    "nationality": "American",
+    "dob": "1990-01-01",
+    "address": "123 Main St, New York, NY"
+  }
+}
